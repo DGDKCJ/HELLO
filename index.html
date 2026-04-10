@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Hello World | Modern Web Experience</title>
-    <meta name="description" content="A stunning, interactive Hello World page built with modern front-end technologies featuring glassmorphism and dynamic animations.">
+    <title>Interactive Particle Hello World | Premium Experience</title>
+    <meta name="description" content="A stunning, interactive Hello World page featuring particles that form text and react to user interaction.">
     
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,11 @@
 
     <style>
         :root {
-            --bg-color: #050505;
+            --bg-color: #08080c;
             --accent-primary: #00f2fe;
             --accent-secondary: #4facfe;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
             --text-main: #ffffff;
-            --text-dim: rgba(255, 255, 255, 0.6);
+            --text-dim: rgba(255, 255, 255, 0.5);
         }
 
         * {
@@ -34,220 +32,197 @@
             color: var(--text-main);
             overflow: hidden;
             height: 100vh;
+            width: 100vw;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            cursor: crosshair;
         }
 
-        /* Animated Background Elements */
-        .background-blobs {
-            position: fixed;
+        #particle-canvas {
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            filter: blur(80px);
-            opacity: 0.6;
+            z-index: 1;
         }
 
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
-            animation: move 20s infinite alternate ease-in-out;
-        }
-
-        .blob-1 { width: 400px; height: 400px; top: -100px; left: -100px; animation-delay: 0s; }
-        .blob-2 { width: 350px; height: 350px; bottom: -50px; right: -50px; background: linear-gradient(45deg, #f093fb, #f5576c); animation-delay: -5s; }
-        .blob-3 { width: 300px; height: 300px; top: 40%; left: 60%; background: linear-gradient(45deg, #a18cd1, #fbc2eb); animation-delay: -10s; }
-
-        @keyframes move {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 50px) scale(1.2); }
-        }
-
-        /* Main Container */
-        .container {
+        .ui-layer {
             position: relative;
             z-index: 10;
-            text-align: center;
-            padding: 4rem;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            max-width: 90%;
-            width: 600px;
-            transform: translateY(20px);
-            opacity: 0;
-            animation: fadeIn 1.2s forwards cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        @keyframes fadeIn {
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Title Styling */
-        h1 {
-            font-size: 5rem;
-            font-weight: 900;
-            letter-spacing: -2px;
-            margin-bottom: 1rem;
-            background: linear-gradient(to right, #fff, #888);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-        }
-
-        .hello-text {
-            display: inline-block;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-        }
-
-        .hello-text:hover {
-            transform: scale(1.05) rotate(-2deg);
-        }
-
-        /* Subtitle */
-        p {
-            font-size: 1.1rem;
-            color: var(--text-dim);
-            font-weight: 300;
-            line-height: 1.6;
-            margin-bottom: 2.5rem;
-            letter-spacing: 0.5px;
-        }
-
-        /* Interactive Button */
-        .btn {
-            padding: 1rem 2.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #000;
-            background: #fff;
-            border: none;
-            border-radius: 100px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
-            background: var(--accent-primary);
-        }
-
-        .btn:active {
-            transform: translateY(-1px);
-        }
-
-        /* Mouse Follower */
-        #cursor-glow {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-            border-radius: 50%;
             pointer-events: none;
-            z-index: 5;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .instructions {
+            position: absolute;
+            bottom: 40px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: breathe 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 0.8; transform: translateY(-5px); }
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
             transform: translate(-50%, -50%);
-            transition: opacity 0.3s;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 640px) {
-            h1 { font-size: 3.5rem; }
-            .container { padding: 2.5rem 1.5rem; }
-            p { font-size: 1rem; }
-        }
-
-        /* Micro-animations */
-        .glow-line {
-            height: 2px;
-            width: 80px;
-            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
-            margin: 1.5rem auto;
-            border-radius: 10px;
-            animation: pulse 2s infinite ease-in-out;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; width: 60px; }
-            50% { opacity: 1; width: 100px; }
+            z-index: 0;
+            pointer-events: none;
         }
     </style>
 </head>
 <body>
 
-    <div id="cursor-glow"></div>
+    <div class="bg-glow"></div>
+    <canvas id="particle-canvas"></canvas>
 
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+    <div class="ui-layer">
+        <div class="instructions">Click anywhere to explode the particles</div>
     </div>
 
-    <main class="container">
-        <header>
-            <h1><span class="hello-text">HELLO</span> <br> <span class="hello-text">WORLD</span></h1>
-            <div class="glow-line" aria-hidden="true"></div>
-        </header>
-        
-        <article>
-            <p>
-                단순한 시작이 위대한 혁신의 첫 걸음입니다.<br>
-                최신 웹 기술로 빚어낸 감각적인 첫 인사를 경험해보세요.
-            </p>
-        </article>
-
-        <footer>
-            <a href="#" class="btn" id="explore-btn">Get Started</a>
-        </footer>
-    </main>
-
     <script>
-        // Mouse Glow Effect
-        const cursorGlow = document.getElementById('cursor-glow');
-        window.addEventListener('mousemove', (e) => {
-            cursorGlow.style.left = e.clientX + 'px';
-            cursorGlow.style.top = e.clientY + 'px';
-        });
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        
+        let particles = [];
+        let mouse = { x: -1000, y: -1000, radius: 150 };
+        let ww, wh;
 
-        // Hover Sound Effect Hint (Visual)
-        const helloTexts = document.querySelectorAll('.hello-text');
-        helloTexts.forEach(text => {
-            text.addEventListener('mouseenter', () => {
-                // Subtle scale effect handled by CSS
-            });
-        });
+        class Particle {
+            constructor(x, y, color) {
+                this.x = Math.random() * ww;
+                this.y = Math.random() * wh;
+                this.dest = { x, y };
+                this.r = Math.random() * 1.5 + 1;
+                this.vx = (Math.random() - 0.5) * 10;
+                this.vy = (Math.random() - 0.5) * 10;
+                this.accX = 0;
+                this.accY = 0;
+                this.friction = Math.random() * 0.05 + 0.9;
+                this.color = color;
+            }
 
-        // Interactive Button Secret
-        const btn = document.getElementById('explore-btn');
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            alert('Welcome to the future of the web! 🚀');
+            render() {
+                this.accX = (this.dest.x - this.x) / 400;
+                this.accY = (this.dest.y - this.y) / 400;
+                this.vx += this.accX;
+                this.vy += this.accY;
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                let dx = this.x - mouse.x;
+                let dy = this.y - mouse.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    this.accX = (this.x - mouse.x) / 50;
+                    this.accY = (this.y - mouse.y) / 50;
+                    this.vx += this.accX;
+                    this.vy += this.accY;
+                }
+            }
             
-            // Temporary color burst
-            document.body.style.transition = 'background 0.5s ease';
-            document.body.style.background = '#111';
-            setTimeout(() => {
-                document.body.style.background = '#050505';
-            }, 500);
+            explode() {
+                let dx = this.x - mouse.x;
+                let dy = this.y - mouse.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance === 0) distance = 1;
+
+                let force = (mouse.radius * 2.5 - distance) / (mouse.radius * 2.5);
+                if (force < 0) force = 0;
+                
+                this.vx += (dx / distance) * force * 40;
+                this.vy += (dy / distance) * force * 40;
+            }
+        }
+
+        function onMouseMove(e) {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        }
+
+        function onClick(e) {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            particles.forEach(p => p.explode());
+        }
+
+        function initScene() {
+            ww = canvas.width = window.innerWidth;
+            wh = canvas.height = window.innerHeight;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const fontSize = Math.min(ww / 6, 180);
+            ctx.font = `900 ${fontSize}px Outfit`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("HELLO WORLD", ww / 2, wh / 2);
+
+            let data = ctx.getImageData(0, 0, ww, wh).data;
+            ctx.clearRect(0, 0, ww, wh);
+            ctx.globalCompositeOperation = "screen";
+
+            particles = [];
+            const step = Math.max(2, Math.floor(ww / 300));
+            
+            for (let i = 0; i < ww; i += step) {
+                for (let j = 0; j < wh; j += step) {
+                    if (data[((i + j * ww) * 4) + 3] > 128) {
+                        let color = `hsl(${200 + (i/ww) * 40}, 100%, 75%)`;
+                        particles.push(new Particle(i, j, color));
+                    }
+                }
+            }
+        }
+
+        function render() {
+            requestAnimationFrame(render);
+            ctx.clearRect(0, 0, ww, wh);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].render();
+            }
+        }
+
+        window.addEventListener("resize", initScene);
+        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("click", onClick);
+        window.addEventListener("touchstart", (e) => {
+            mouse.x = e.touches[0].clientX;
+            mouse.y = e.touches[0].clientY;
+            particles.forEach(p => p.explode());
         });
 
-        // Entrance Animation for specific elements
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log("Modern Hello World Initialized.");
-        });
+        initScene();
+        requestAnimationFrame(render);
+
     </script>
 </body>
 </html>
