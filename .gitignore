@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+
+# Binaries
+gh
+*.gz
+*.zip
+
+# Sensitive files
+*.rtf
+*.txt
+.env
