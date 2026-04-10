@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Hello World | Modern Web Experience</title>
+    <meta name="description" content="A stunning, interactive Hello World page built with modern front-end technologies featuring glassmorphism and dynamic animations.">
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-primary: #00f2fe;
+            --accent-secondary: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animated Background Elements */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            animation: move 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { width: 400px; height: 400px; top: -100px; left: -100px; animation-delay: 0s; }
+        .blob-2 { width: 350px; height: 350px; bottom: -50px; right: -50px; background: linear-gradient(45deg, #f093fb, #f5576c); animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; top: 40%; left: 60%; background: linear-gradient(45deg, #a18cd1, #fbc2eb); animation-delay: -10s; }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 4rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            width: 600px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeIn 1.2s forwards cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes fadeIn {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Title Styling */
+        h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .hello-text {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .hello-text:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        /* Subtitle */
+        p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Interactive Button */
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #000;
+            background: #fff;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+            background: var(--accent-primary);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Mouse Follower */
+        #cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            h1 { font-size: 3.5rem; }
+            .container { padding: 2.5rem 1.5rem; }
+            p { font-size: 1rem; }
+        }
+
+        /* Micro-animations */
+        .glow-line {
+            height: 2px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            margin: 1.5rem auto;
+            border-radius: 10px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; width: 60px; }
+            50% { opacity: 1; width: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-glow"></div>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1><span class="hello-text">HELLO</span> <br> <span class="hello-text">WORLD</span></h1>
+            <div class="glow-line" aria-hidden="true"></div>
+        </header>
+        
+        <article>
+            <p>
+                단순한 시작이 위대한 혁신의 첫 걸음입니다.<br>
+                최신 웹 기술로 빚어낸 감각적인 첫 인사를 경험해보세요.
+            </p>
+        </article>
+
+        <footer>
+            <a href="#" class="btn" id="explore-btn">Get Started</a>
+        </footer>
+    </main>
+
+    <script>
+        // Mouse Glow Effect
+        const cursorGlow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Hover Sound Effect Hint (Visual)
+        const helloTexts = document.querySelectorAll('.hello-text');
+        helloTexts.forEach(text => {
+            text.addEventListener('mouseenter', () => {
+                // Subtle scale effect handled by CSS
+            });
+        });
+
+        // Interactive Button Secret
+        const btn = document.getElementById('explore-btn');
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Welcome to the future of the web! 🚀');
+            
+            // Temporary color burst
+            document.body.style.transition = 'background 0.5s ease';
+            document.body.style.background = '#111';
+            setTimeout(() => {
+                document.body.style.background = '#050505';
+            }, 500);
+        });
+
+        // Entrance Animation for specific elements
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Modern Hello World Initialized.");
+        });
+    </script>
+</body>
+</html>
